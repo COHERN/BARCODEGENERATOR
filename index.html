@@ -41,6 +41,12 @@ input,button{font:inherit;color:#000;border-radius:0}
 #one input{width:100%;height:60px;border:0;background:none;text-align:center;font-size:42px;font-weight:900;text-transform:uppercase}
 #one button{width:100%;height:56px;border:0;background:#000;color:#fff;font-size:18px;cursor:pointer}
 .nav,.go{max-width:560px;margin:14px auto 0;display:grid;gap:12px}
+h2{font-size:28px;font-weight:900;line-height:1.1;margin:20px 0 4px;text-align:center}
+.pair{grid-template-columns:1fr 1fr}
+.go #gen,.go #new{background:#000;color:#fff}
+.go #gen:disabled{opacity:.3}
+.temps output{font-size:34px!important}
+.temps button{height:60px!important;font-size:34px!important}
 .nav{grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;font-size:20px}
 .nav button,.go button{height:56px;border:2px solid #000;background:#fff;font-size:18px;cursor:pointer}
 .nav #next{background:#000;color:#fff}
@@ -49,16 +55,22 @@ input,button{font:inherit;color:#000;border-radius:0}
 .set{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
 .set input{display:block;width:100%;height:48px;border:2px solid #000;padding:0 12px;font-size:20px;background:#fff}
 </style>
-<div id="one"></div>
-<div id="sheet"></div>
-<div class="nav" id="nav"><button id="prev">Back</button><span id="pos"></span><button id="next">Next</button></div>
-<div class="go"><button id="new">New barcodes</button></div>
+<div id="ask">
+<h2>How many totes?</h2>
 <div class="temps" id="temps"></div>
+<div class="go pair"><button id="zero">Reset</button><button id="gen">Generate</button></div>
 <p id="msg" role="status"></p>
 <div class="set">
 <label>Letters<input id="pre" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
 <label>From<input id="from" inputmode="numeric" maxlength="4" autocomplete="off"></label>
 <label>To<input id="to" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+</div>
+</div>
+<div id="show">
+<div id="one"></div>
+<div id="sheet"></div>
+<div class="nav" id="nav"><button id="prev">Back</button><span id="pos"></span><button id="next">Next</button></div>
+<div class="go pair"><button id="edit">Add tote</button><button id="new">Reset</button></div>
 </div>
 </div>
 <style>
@@ -81,6 +93,7 @@ input,button{font:inherit;color:#000;border-radius:0}
 #label textarea,#label input{display:block;width:100%;border:2px solid #000;border-radius:0;background:#fff;color:#000;font:inherit;font-size:22px;padding:8px 12px}
 #label textarea{resize:none;text-transform:uppercase}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{grid-template-columns:1fr 1fr 1fr}
 .tape{margin-top:16px;border:2px solid #000;gap:0}
 #label button{height:50px;border:0;background:#fff;font-size:18px;cursor:pointer}
 #label [aria-pressed=true],#label #save{background:#000;color:#fff}
@@ -90,7 +103,7 @@ input,button{font:inherit;color:#000;border-radius:0}
 <div id="label" hidden>
 <img id="out" alt="Label preview">
 <label>Text<textarea id="text" rows="2" maxlength="60" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea></label>
-<div class="two tape"><button id="black" aria-pressed="true">Black tape</button><button id="white" aria-pressed="false">White tape</button></div>
+<div class="two three tape"><button id="black" aria-pressed="true">Black</button><button id="white" aria-pressed="false">White</button><button id="red" aria-pressed="false">Red</button></div>
 <div class="two tape"><button id="cut" aria-pressed="true">Cut mark</button><button id="big" aria-pressed="false">Bigger letters</button></div>
 <div class="two"><label>Length mm<input id="w" inputmode="numeric" maxlength="3"></label><label>Height mm<input id="h" inputmode="numeric" maxlength="2"></label></div>
 <button id="save" hidden>Save picture</button>
@@ -110,13 +123,14 @@ const bars=t=>{let x=0,out=[];for(const c of '*'+t+'*'){[...C39[c]].forEach((k,i
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TEMPS=['Ambient','Chilled','Frozen','Hot'];
 // items: one per tote, t = temperature, c = code
-let s={v:4,pre:'APB',from:'01',to:'99',at:0,items:[],used:[],tab:'totes',upc:'',rec:[]};
+let s={v:4,pre:'APB',from:'01',to:'99',at:0,step:'ask',stale:false,items:[],used:[],tab:'totes',upc:'',rec:[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
 const svg=t=>{if(!t)return'';const b=bars(t);return`<svg viewBox="-10 0 ${b.w+20} 40" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode ${t}">${b.out.map(([x,w])=>`<rect x="${x}" y="0" width="${w}" height="40"/>`).join('')}</svg>`};
 // true while one barcode is enlarged
 let big=false;
 const draw=()=>{for(const k of['pre','from','to'])$(k).value=s[k];
  for(const t of TEMPS)$('n'+t).textContent=s.items.filter(x=>x.t==t).length;
+ const asking=s.step!='show'||!s.items.length;$('ask').hidden=!asking;$('show').hidden=asking;$('gen').disabled=!s.items.length;
  const n=s.items.length,pages=Math.ceil(n/6);s.at=Math.max(0,Math.min(s.at,n-1));
  const pg=Math.floor(s.at/6),x=big?s.items[s.at]:null;
  $('msg').textContent='';$('nav').style.display=pages>1&&!x?'':'none';
@@ -137,14 +151,18 @@ const take=(n,keep)=>{const a=+s.from,b=+s.to,all=[];
  const run=()=>{let up=0;for(let i=1;i<n;i++)if(all.indexOf(pick[i])>all.indexOf(pick[i-1]))up++;return n>2&&(up==0||up==n-1)};
  while(run())shuffle(pick);
  s.used=s.used.concat(pick);return pick};
-const make=()=>{const c=take(s.items.length,[]);if(!c)return;s.items.forEach((x,i)=>x.c=c[i]);s.at=0;big=false;draw();save()};
+const make=()=>{const c=take(s.items.length,[]);if(!c)return;s.items.forEach((x,i)=>x.c=c[i]);s.at=0;return true};
 const step=(t,d)=>{big=false;if(d>0){if(s.items.length>=60)return;const c=take(1,s.items.map(x=>x.c));if(!c)return;const it={t,c:c[0]};s.items.push(it);s.items.sort((x,y)=>TEMPS.indexOf(x.t)-TEMPS.indexOf(y.t));s.at=s.items.indexOf(it)}
  else{const i=s.items.findLastIndex(x=>x.t==t);if(i<0)return;s.items.splice(i,1)}
  draw();save()};
 $('temps').innerHTML=TEMPS.map(t=>`<div><b>${t}</b><button id="m${t}" aria-label="Fewer ${t}">−</button><output id="n${t}">0</output><button id="p${t}" aria-label="More ${t}">+</button></div>`).join('');
 for(const t of TEMPS){$('m'+t).addEventListener('click',()=>step(t,-1));$('p'+t).addEventListener('click',()=>step(t,1))}
-for(const k of['pre','from','to'])$(k).addEventListener('input',e=>{s[k]=k=='pre'?clean(e.target.value).slice(0,8):e.target.value.replace(/\D/g,'');e.target.value=s[k];s.used=[];save()});
-$('new').addEventListener('click',make);
+for(const k of['pre','from','to'])$(k).addEventListener('input',e=>{s[k]=k=='pre'?clean(e.target.value).slice(0,8):e.target.value.replace(/\D/g,'');e.target.value=s[k];s.used=[];s.stale=true;save()});
+const go=step=>{s.step=step;big=false;draw();save();scrollTo(0,0)};
+// codes are drawn as totes are added; redraw them only if the letters or range changed
+$('gen').addEventListener('click',()=>{if(s.stale&&!make())return;s.stale=false;s.at=0;go('show')});
+$('edit').addEventListener('click',()=>go('ask'));
+for(const i of['new','zero'])$(i).addEventListener('click',()=>{s.items=[];s.at=0;go('ask')});
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('.lab');if(!b)return;s.at=+b.dataset.i;big=true;draw();save();scrollTo(0,0)});
 $('one').addEventListener('click',e=>{if(e.target.id=='all'){big=false;draw()}});
 $('one').addEventListener('input',e=>{const v=clean(e.target.value);if(v!==e.target.value.toUpperCase())e.target.value=v;s.items[s.at].c=v;$('bar').innerHTML=svg(v);save()});
@@ -178,12 +196,11 @@ $('rec').addEventListener('click',e=>{const u=e.target.dataset.u;if(!u)return;ke
 const start=d=>{try{d=d&&d.pre!=null?d:JSON.parse(localStorage.getItem(KEY))}catch{}
  // saves from before temperatures held a plain list of six codes
  if(d&&!(d.v>2))d={...d,from:/^(73|10)$/.test(d.from)&&d.to=='99'?'01':d.from};
- const first=['Ambient','Ambient','Ambient','Chilled','Chilled','Frozen'];
- if(d&&!Array.isArray(d.items))d={...d,items:Array.isArray(d.codes)&&d.codes.length==6?d.codes.map((c,i)=>({t:first[i],c})):[]};
+ // saves from before the question screen start over at it
+ if(d&&(!d.step||!Array.isArray(d.items)))d={...d,items:[],step:'ask'};
  if(d){const{codes,note,...k}=d;s={...s,...k,v:4,at:+k.at||0,items:k.items.filter(x=>TEMPS.includes(x.t)).map(x=>({t:x.t,c:clean(String(x.c))})).sort((x,y)=>TEMPS.indexOf(x.t)-TEMPS.indexOf(y.t))}}
- else s.items=first.map(t=>({t,c:''}));
  s.upc=String(s.upc).replace(/\D/g,'').slice(0,13);s.rec=(Array.isArray(s.rec)?s.rec:[]).map(String).filter(x=>/^\d{12,13}$/.test(x));
- draw();if(!d)make();drawUpc();tab(/^(upc|label)$/.test(s.tab)?s.tab:'totes')};
+ draw();drawUpc();tab(/^(upc|label)$/.test(s.tab)?s.tab:'totes')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
@@ -205,7 +222,7 @@ const soft=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),f=t=>t*t*(3-2*t),u=f(x-
  return(r(a,b)*(1-u)+r(a+1,b)*u)*(1-v)+(r(a,b+1)*(1-u)+r(a+1,b+1)*u)*v};
 // proportions measured off a real strip: caps a bit over a third of the tape, thin strokes, wide gaps
 const paint=()=>{
- const mm=24,W=Math.max(10,Math.min(120,+s.w||40))*mm,H=Math.max(8,Math.min(60,+s.h||12))*mm,black=s.tape=='black';
+ const mm=24,W=Math.max(10,Math.min(120,+s.w||40))*mm,H=Math.max(8,Math.min(60,+s.h||12))*mm,black=s.tape!='white',red=s.tape=='red';
  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
  x.fillStyle='#000';x.fillRect(0,0,W,H);
  const rows=norm(s.text).split('\n').map(r=>r.trim()).filter(Boolean),n=Math.max(1,rows.length),long=Math.max(1,...rows.map(r=>r.length)),line=9.4;
@@ -228,15 +245,15 @@ const paint=()=>{
   // ghost line only shows where the plastic stretched most
   let on=v>127||(v>30&&soft(z/k*.45,y/k*.45)>.5);
   if(black){if(z<l||z>e||y<pad||y>H-pad)on=true}else on=!on;
-  a[i]=a[i+1]=a[i+2]=on?255:0}}
+  a[i]=on?255:red?222:0;a[i+1]=on?255:red?24:0;a[i+2]=on?255:red?28:0}}
  x.putImageData(d,0,0);
  const me=++turn;c.toBlob(b=>{if(me!=turn)return;blob=b;const old=url;url=URL.createObjectURL(b);$('out').src=url;if(old)URL.revokeObjectURL(old)},'image/png');
  const miss=[...new Set(norm(s.text).replace(/\s/g,''))].filter(ch=>!G[ch]);
  $('lmsg').textContent=miss.length?`Can't draw ${miss.join(' ')}`:'';
  try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
-const show=()=>{for(const i of['text','w','h'])$(i).value=s[i];for(const t of['black','white'])$(t).ariaPressed=s.tape==t;for(const t of['cut','big'])$(t).ariaPressed=!!s[t];paint()};
+const show=()=>{for(const i of['text','w','h'])$(i).value=s[i];for(const t of['black','white','red'])$(t).ariaPressed=s.tape==t;for(const t of['cut','big'])$(t).ariaPressed=!!s[t];paint()};
 for(const i of['text','w','h'])$(i).addEventListener('input',e=>{s[i]=i=='text'?e.target.value:e.target.value=e.target.value.replace(/\D/g,'');paint()});
-for(const t of['black','white'])$(t).addEventListener('click',()=>{s.tape=t;show()});
+for(const t of['black','white','red'])$(t).addEventListener('click',()=>{s.tape=t;show()});
 for(const t of['cut','big'])$(t).addEventListener('click',()=>{s[t]=!s[t];show()});
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)s={...s,...d}}catch{}
 show();
