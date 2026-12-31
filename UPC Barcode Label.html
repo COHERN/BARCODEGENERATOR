@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Labels</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Labels">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:700 16px/1.4 Roboto,Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:12px 12px 48px}
+input,button{font:inherit;color:#000;border-radius:0}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+</style></head><body><main>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border:2px solid #000;margin-bottom:12px}
+.tabs button{height:44px;border:0;background:#fff;font-size:18px;cursor:pointer}
+.tabs [aria-pressed=true]{background:#000;color:#fff}
+</style>
+<div class="tabs"><button id="tTotes" aria-pressed="true">Totes</button><button id="tUpc" aria-pressed="false">UPC</button><button id="tLabel" aria-pressed="false">Label</button></div>
+<div id="totes">
+<style>
+.temps{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.temps div{border:2px solid #000;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+.temps b{grid-column:1/-1;background:#000;color:#fff;font-size:18px;padding:2px}
+.temps output{font-size:26px;font-weight:900}
+.temps button{height:48px;border:0;background:#fff;font-size:28px;line-height:1;cursor:pointer}
+#sheet{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;max-width:560px;margin:auto;text-align:center}
+.lab{display:block;border:2px solid #000;background:#fff;padding:0;cursor:pointer;font-size:24px;font-weight:900;line-height:1.35}
+.lab b{display:block;background:#000;color:#fff;font-size:17px;line-height:1.5}
+.lab svg{display:block;width:100%;height:84px;margin-top:10px}
+#one{max-width:480px;margin:auto;text-align:center}
+#one b{display:block;background:#000;color:#fff;font-size:28px;font-weight:900;padding:4px}
+#one svg{display:block;width:100%;height:190px;margin-top:20px}
+#one input{width:100%;height:60px;border:0;background:none;text-align:center;font-size:42px;font-weight:900;text-transform:uppercase}
+#one button{width:100%;height:56px;border:0;background:#000;color:#fff;font-size:18px;cursor:pointer}
+.nav,.go{max-width:560px;margin:14px auto 0;display:grid;gap:12px}
+.nav{grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;font-size:20px}
+.nav button,.go button{height:56px;border:2px solid #000;background:#fff;font-size:18px;cursor:pointer}
+.nav #next{background:#000;color:#fff}
+.nav button:disabled{opacity:.3}
+#msg{min-height:1.4em;margin:12px 0;text-align:center}
+.set{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.set input{display:block;width:100%;height:48px;border:2px solid #000;padding:0 12px;font-size:20px;background:#fff}
+</style>
+<div id="one"></div>
+<div id="sheet"></div>
+<div class="nav" id="nav"><button id="prev">Back</button><span id="pos"></span><button id="next">Next</button></div>
+<div class="go"><button id="new">New barcodes</button></div>
+<div class="temps" id="temps"></div>
+<p id="msg" role="status"></p>
+<div class="set">
+<label>Letters<input id="pre" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+<label>From<input id="from" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+<label>To<input id="to" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+</div>
+</div>
+<style>
+#upcs input{display:block;width:100%;height:56px;border:2px solid #000;padding:0 12px;font-size:24px;background:#fff}
+#umsg{min-height:1.4em;margin:12px 0}
+#ubar{max-width:480px;margin:auto;text-align:center;font-size:26px;font-weight:900}
+#ubar svg{display:block;width:100%}
+#rec{display:grid;gap:8px;margin-top:32px}
+#rec button{height:48px;border:2px solid #000;background:#fff;font-size:18px;cursor:pointer}
+</style>
+<div id="upcs" hidden>
+<label>UPC<input id="upc" inputmode="numeric" maxlength="13" autocomplete="off"></label>
+<p id="umsg" role="status"></p>
+<div id="ubar"></div>
+<div id="rec"></div>
+</div>
+<style>
+#label img{display:block;width:100%;border:1px solid #000;border-radius:8px;-webkit-touch-callout:default}
+#label label{display:block;margin-top:16px}
+#label textarea,#label input{display:block;width:100%;border:2px solid #000;border-radius:0;background:#fff;color:#000;font:inherit;font-size:22px;padding:8px 12px}
+#label textarea{resize:none;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tape{margin-top:16px;border:2px solid #000;gap:0}
+#label button{height:50px;border:0;background:#fff;font-size:18px;cursor:pointer}
+#label [aria-pressed=true],#label #save{background:#000;color:#fff}
+#label #save{width:100%;margin-top:16px}
+#lmsg{min-height:1.4em;margin:12px 0 0}
+</style>
+<div id="label" hidden>
+<img id="out" alt="Label preview">
+<label>Text<textarea id="text" rows="2" maxlength="60" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea></label>
+<div class="two tape"><button id="black" aria-pressed="true">Black tape</button><button id="white" aria-pressed="false">White tape</button></div>
+<div class="two tape"><button id="cut" aria-pressed="true">Cut mark</button><button id="big" aria-pressed="false">Bigger letters</button></div>
+<div class="two"><label>Length mm<input id="w" inputmode="numeric" maxlength="3"></label><label>Height mm<input id="h" inputmode="numeric" maxlength="2"></label></div>
+<button id="save" hidden>Save picture</button>
+<p id="lmsg" role="status"></p>
+</div>
+</main>
+<script>{
+// Code 39: 9 bars/spaces per character, w = wide, n = narrow, starting with a bar
+const C39={0:'nnnwwnwnn',1:'wnnwnnnnw',2:'nnwwnnnnw',3:'wnwwnnnnn',4:'nnnwwnnnw',5:'wnnwwnnnn',6:'nnwwwnnnn',7:'nnnwnnwnw',8:'wnnwnnwnn',9:'nnwwnnwnn',
+A:'wnnnnwnnw',B:'nnwnnwnnw',C:'wnwnnwnnn',D:'nnnnwwnnw',E:'wnnnwwnnn',F:'nnwnwwnnn',G:'nnnnnwwnw',H:'wnnnnwwnn',I:'nnwnnwwnn',J:'nnnnwwwnn',
+K:'wnnnnnnww',L:'nnwnnnnww',M:'wnwnnnnwn',N:'nnnnwnnww',O:'wnnnwnnwn',P:'nnwnwnnwn',Q:'nnnnnnwww',R:'wnnnnnwwn',S:'nnwnnnwwn',T:'nnnnwnwwn',
+U:'wwnnnnnnw',V:'nwwnnnnnw',W:'wwwnnnnnn',X:'nwnnwnnnw',Y:'wwnnwnnnn',Z:'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'};
+const $=i=>document.getElementById(i),KEY='barcode-six';
+const clean=s=>s.toUpperCase().replace(/[^0-9A-Z. -]/g,'').slice(0,12);
+// returns bars as [x,width] plus total width, in narrow-bar units
+const bars=t=>{let x=0,out=[];for(const c of '*'+t+'*'){[...C39[c]].forEach((k,i)=>{const w=k=='w'?2:1;if(i%2==0)out.push([x,w]);x+=w});x++}return{out,w:x-1}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TEMPS=['Ambient','Chilled','Frozen','Hot'];
+// items: one per tote, t = temperature, c = code
+let s={v:4,pre:'APB',from:'01',to:'99',at:0,items:[],used:[],tab:'totes',upc:'',rec:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const svg=t=>{if(!t)return'';const b=bars(t);return`<svg viewBox="-10 0 ${b.w+20} 40" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode ${t}">${b.out.map(([x,w])=>`<rect x="${x}" y="0" width="${w}" height="40"/>`).join('')}</svg>`};
+// true while one barcode is enlarged
+let big=false;
+const draw=()=>{for(const k of['pre','from','to'])$(k).value=s[k];
+ for(const t of TEMPS)$('n'+t).textContent=s.items.filter(x=>x.t==t).length;
+ const n=s.items.length,pages=Math.ceil(n/6);s.at=Math.max(0,Math.min(s.at,n-1));
+ const pg=Math.floor(s.at/6),x=big?s.items[s.at]:null;
+ $('msg').textContent='';$('nav').style.display=pages>1&&!x?'':'none';
+ $('pos').textContent=`${pg+1} of ${pages}`;$('prev').disabled=pg==0;$('next').disabled=pg>=pages-1;
+ $('one').innerHTML=x?`<b>${x.t}</b><div id="bar">${svg(x.c)}</div><input id="code" value="${x.c}" maxlength="12" aria-label="Code" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="all">Show all</button>`:'';
+ $('sheet').innerHTML=x?'':s.items.slice(pg*6,pg*6+6).map((y,i)=>`<button class="lab" data-i="${pg*6+i}"><b>${y.t}</b>${svg(y.c)}${y.c}</button>`).join('')};
+// n random codes, never one in keep, no repeats until the whole range has been used
+const take=(n,keep)=>{const a=+s.from,b=+s.to,all=[];
+ if(s.from&&s.to)for(let i=a;i<=b;i++)all.push(clean(s.pre+String(i).padStart(s.from.length,'0')));
+ const free=all.filter(c=>!keep.includes(c));
+ if(free.length<n){$('msg').textContent='Not enough numbers in that range';return null}
+ const pick=[],near=c=>pick.concat(keep).some(k=>Math.abs(all.indexOf(k)-all.indexOf(c))==1&&all.includes(k));
+ // fresh codes first, skipping any number right next to one already picked
+ const fill=(list,ok)=>{for(const c of shuffle(list))if(pick.length<n&&!pick.includes(c)&&ok(c))pick.push(c)};
+ fill(free.filter(c=>!s.used.includes(c)),c=>!near(c));
+ if(pick.length<n){s.used=[];fill(free,c=>!near(c));fill(free,()=>true)}
+ // reshuffle until they do not run straight up or down
+ const run=()=>{let up=0;for(let i=1;i<n;i++)if(all.indexOf(pick[i])>all.indexOf(pick[i-1]))up++;return n>2&&(up==0||up==n-1)};
+ while(run())shuffle(pick);
+ s.used=s.used.concat(pick);return pick};
+const make=()=>{const c=take(s.items.length,[]);if(!c)return;s.items.forEach((x,i)=>x.c=c[i]);s.at=0;big=false;draw();save()};
+const step=(t,d)=>{big=false;if(d>0){if(s.items.length>=60)return;const c=take(1,s.items.map(x=>x.c));if(!c)return;const it={t,c:c[0]};s.items.push(it);s.items.sort((x,y)=>TEMPS.indexOf(x.t)-TEMPS.indexOf(y.t));s.at=s.items.indexOf(it)}
+ else{const i=s.items.findLastIndex(x=>x.t==t);if(i<0)return;s.items.splice(i,1)}
+ draw();save()};
+$('temps').innerHTML=TEMPS.map(t=>`<div><b>${t}</b><button id="m${t}" aria-label="Fewer ${t}">−</button><output id="n${t}">0</output><button id="p${t}" aria-label="More ${t}">+</button></div>`).join('');
+for(const t of TEMPS){$('m'+t).addEventListener('click',()=>step(t,-1));$('p'+t).addEventListener('click',()=>step(t,1))}
+for(const k of['pre','from','to'])$(k).addEventListener('input',e=>{s[k]=k=='pre'?clean(e.target.value).slice(0,8):e.target.value.replace(/\D/g,'');e.target.value=s[k];s.used=[];save()});
+$('new').addEventListener('click',make);
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('.lab');if(!b)return;s.at=+b.dataset.i;big=true;draw();save();scrollTo(0,0)});
+$('one').addEventListener('click',e=>{if(e.target.id=='all'){big=false;draw()}});
+$('one').addEventListener('input',e=>{const v=clean(e.target.value);if(v!==e.target.value.toUpperCase())e.target.value=v;s.items[s.at].c=v;$('bar').innerHTML=svg(v);save()});
+$('prev').addEventListener('click',()=>{s.at=(Math.floor(s.at/6)-1)*6;draw();save()});
+$('next').addEventListener('click',()=>{s.at=(Math.floor(s.at/6)+1)*6;draw();save()});
+// UPC-A is EAN-13 with a leading zero, so one encoder covers both
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],
+ PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'],
+ inv=x=>x.replace(/./g,c=>1-c),rev=x=>[...x].reverse().join('');
+const check=d=>{const p=d.padStart(12,'0');let n=0;for(let i=0;i<12;i++)n+=p[i]*(i%2?3:1);return String((10-n%10)%10)};
+// full number if usable, or why not
+const readUpc=v=>{if(v.length<11)return{};if(v.length==11)v+=check(v);
+ return check(v.slice(0,-1))==v.slice(-1)?{ok:v}:{bad:'Check the number, a digit is off'}};
+const ean=v=>{const d=v.padStart(13,'0'),par=PAR[d[0]];let m='101';
+ for(let i=0;i<6;i++){const x=L[d[i+1]];m+=par[i]=='L'?x:rev(inv(x))}m+='01010';
+ for(let i=7;i<13;i++)m+=inv(L[d[i]]);m+='101';
+ return`<svg viewBox="-11 -6 117 62" shape-rendering="crispEdges" role="img" aria-label="Barcode ${v}">${[...m.matchAll(/1+/g)].map(x=>`<rect x="${x.index}" y="0" width="${x[0].length}" height="50"/>`).join('')}</svg>${v}`};
+const drawUpc=()=>{const u=readUpc(s.upc);if($('upc').value!==s.upc)$('upc').value=s.upc;
+ $('umsg').textContent=u.bad||'';$('ubar').innerHTML=u.ok?ean(u.ok):'';
+ $('rec').innerHTML=s.rec.filter(x=>x!==u.ok).map(x=>`<button data-u="${x}">${x}</button>`).join('')};
+const keep=()=>{const u=readUpc(s.upc);if(u.ok)s.rec=[u.ok,...s.rec.filter(x=>x!==u.ok)].slice(0,10)};
+const tab=t=>{s.tab=t;$('totes').hidden=t!='totes';$('upcs').hidden=t!='upc';$('label').hidden=t!='label';$('tLabel').ariaPressed=t=='label';$('tTotes').ariaPressed=t=='totes';$('tUpc').ariaPressed=t=='upc'};
+$('tTotes').addEventListener('click',()=>{tab('totes');save()});
+$('tUpc').addEventListener('click',()=>{tab('upc');save()});
+$('tLabel').addEventListener('click',()=>{tab('label');save()});
+$('upc').addEventListener('input',e=>{s.upc=e.target.value.replace(/\D/g,'').slice(0,13);e.target.value=s.upc;drawUpc();save()});
+$('upc').addEventListener('change',()=>{keep();save()});
+$('upc').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+$('upc').addEventListener('focus',e=>e.target.select());
+$('rec').addEventListener('click',e=>{const u=e.target.dataset.u;if(!u)return;keep();s.upc=u;keep();drawUpc();save();scrollTo(0,0)});
+const start=d=>{try{d=d&&d.pre!=null?d:JSON.parse(localStorage.getItem(KEY))}catch{}
+ // saves from before temperatures held a plain list of six codes
+ if(d&&!(d.v>2))d={...d,from:/^(73|10)$/.test(d.from)&&d.to=='99'?'01':d.from};
+ const first=['Ambient','Ambient','Ambient','Chilled','Chilled','Frozen'];
+ if(d&&!Array.isArray(d.items))d={...d,items:Array.isArray(d.codes)&&d.codes.length==6?d.codes.map((c,i)=>({t:first[i],c})):[]};
+ if(d){const{codes,note,...k}=d;s={...s,...k,v:4,at:+k.at||0,items:k.items.filter(x=>TEMPS.includes(x.t)).map(x=>({t:x.t,c:clean(String(x.c))})).sort((x,y)=>TEMPS.indexOf(x.t)-TEMPS.indexOf(y.t))}}
+ else s.items=first.map(t=>({t,c:''}));
+ s.upc=String(s.upc).replace(/\D/g,'').slice(0,13);s.rec=(Array.isArray(s.rec)?s.rec:[]).map(String).filter(x=>/^\d{12,13}$/.test(x));
+ draw();if(!d)make();drawUpc();tab(/^(upc|label)$/.test(s.tab)?s.tab:'totes')};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+<script>{
+// embossed label maker
+let inside=null;window.claude?.use?.('downloads').then(d=>inside=d).catch(()=>{});
+
+// single-line letters on a 4 x 6 grid, drawn with a thick round pen
+const O='M1.35 0H2.65Q4 0 4 1.6V4.4Q4 6 2.65 6H1.35Q0 6 0 4.4V1.6Q0 0 1.35 0Z',P='M0 6V0H2.3Q4 0 4 1.7Q4 3.4 2.3 3.4H0',S='M3.85 1.25Q3.7 0 2.5 0H1.4Q.1 0 .1 1.4Q.1 2.75 1.4 2.87L2.65 3Q4 3.15 4 4.5Q4 6 2.65 6H1.35Q.1 6 0 4.75';
+const G={A:'M0 6L2 0L4 6M.75 4.1H3.25',B:'M0 0V6H2.4Q4 6 4 4.45Q4 2.9 2.4 2.9H0M0 0H2.2Q3.7 0 3.7 1.45Q3.7 2.9 2.2 2.9',C:'M4 1.6Q3.9 0 2.65 0H1.35Q0 0 0 1.6V4.4Q0 6 1.35 6H2.65Q3.9 6 4 4.4',D:'M0 0V6H2.3Q4 6 4 4.2V1.8Q4 0 2.3 0Z',E:'M4 0H0V6H4M0 3H3.2',F:'M4 0H0V6M0 3H3.2',G:'M4 1.6Q3.9 0 2.65 0H1.35Q0 0 0 1.6V4.4Q0 6 1.35 6H2.65Q4 6 4 4.4V3.3H2.4',H:'M0 0V6M4 0V6M0 3H4',I:'M2 0V6',J:'M3.6 0V4.2Q3.6 6 1.9 6Q.2 6 .2 4.2',K:'M0 0V6M4 0L0 3.7M1.4 2.5L4 6',L:'M0 0V6H3.8',M:'M0 6V0L2 3.4L4 0V6',N:'M0 6V0L4 6V0',O,P,Q:O+'M2.5 4.2L4.2 6.3',R:P+'M2 3.4L4 6',S,T:'M0 0H4M2 0V6',U:'M0 0V4.4Q0 6 1.35 6H2.65Q4 6 4 4.4V0',V:'M0 0L2 6L4 0',W:'M-.2 0L.9 6L2 1.8L3.1 6L4.2 0',X:'M0 0L4 6M4 0L0 6',Y:'M0 0L2 3L4 0M2 3V6',Z:'M0 0H4L0 6H4',
+0:O,1:'M.8 1.3L2.2 0V6',2:'M.2 1.6Q.3 0 2 0Q3.8 0 3.8 1.6Q3.8 2.6 2.8 3.5L0 6H4',3:'M.3 1.1Q.7 0 2 0Q3.7 0 3.7 1.4Q3.7 2.8 2 2.8H1.5M2 2.8Q4 2.8 4 4.4Q4 6 2 6Q.4 6 .1 4.7',4:'M3 6V0L0 4.3H4',5:'M3.7 0H.6L.3 2.8Q1 2.2 2.1 2.2Q4 2.2 4 4.1Q4 6 2 6Q.4 6 .1 4.8',6:'M3.6 .9Q3.2 0 2.1 0Q0 0 0 3V4.1Q0 6 2 6Q4 6 4 4.2Q4 2.5 2.1 2.5Q.5 2.5 0 3.8',7:'M0 0H4L1.5 6',8:'M2 2.8Q.4 2.8 .4 1.4Q.4 0 2 0Q3.6 0 3.6 1.4Q3.6 2.8 2 2.8Q0 2.8 0 4.4Q0 6 2 6Q4 6 4 4.4Q4 2.8 2 2.8Z',9:'M.4 5.1Q.8 6 1.9 6Q4 6 4 3V1.9Q4 0 2 0Q0 0 0 1.8Q0 3.5 1.9 3.5Q3.5 3.5 4 2.2',
+'.':'M2 5.9V6',',':'M2.1 5.6L1.6 6.7','-':'M.7 3.1H3.3','/':'M0 6L4 0','!':'M2 0V3.9M2 5.9V6','?':'M.2 1.5Q.3 0 2 0Q3.8 0 3.8 1.5Q3.8 2.6 2 3.2V3.9M2 5.9V6',"'":'M2 0V1.3','"':'M1.2 0V1.3M2.8 0V1.3',':':'M2 1.7V1.8M2 4.7V4.8','+':'M2 1.4V4.8M.3 3.1H3.7','=':'M.3 2.2H3.7M.3 4H3.7','#':'M1.3 .3L.8 5.7M3.2 .3L2.7 5.7M0 2H4M0 4H4','%':'M0 6L4 0M.6 .6V.8M3.4 5.2V5.4','$':S+'M2 -.8V6.8','(':'M3 -.3Q1.2 1.2 1.2 3Q1.2 4.8 3 6.3',')':'M1 -.3Q2.8 1.2 2.8 3Q2.8 4.8 1 6.3','&':'M4 6L1 1.8Q.3 0 1.8 0Q3.2 0 2.9 1.4Q2.7 2.3 1.2 3Q0 3.7 0 4.6Q0 6 1.6 6Q3.3 6 3.9 3.6'};
+const $=i=>document.getElementById(i),KEY='emboss';
+let s={text:'',tape:'black',cut:true,big:false,w:'40',h:'12'},blob=null,url='',turn=0;
+const norm=t=>t.toUpperCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const rnd=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+// smooth noise, 0 to 1
+const soft=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),f=t=>t*t*(3-2*t),u=f(x-a),v=f(y-b),r=(p,q)=>rnd(p*57+q*131+3);
+ return(r(a,b)*(1-u)+r(a+1,b)*u)*(1-v)+(r(a,b+1)*(1-u)+r(a+1,b+1)*u)*v};
+// proportions measured off a real strip: caps a bit over a third of the tape, thin strokes, wide gaps
+const paint=()=>{
+ const mm=24,W=Math.max(10,Math.min(120,+s.w||40))*mm,H=Math.max(8,Math.min(60,+s.h||12))*mm,black=s.tape=='black';
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+ x.fillStyle='#000';x.fillRect(0,0,W,H);
+ const rows=norm(s.text).split('\n').map(r=>r.trim()).filter(Boolean),n=Math.max(1,rows.length),long=Math.max(1,...rows.map(r=>r.length)),line=9.4;
+ const left=2*mm,right=(s.cut?4.6:2)*mm,room=W-left-right,mid=left+room/2,wide=1.175;
+ const want=H*(s.big?(n>1?.72:.56):(n>1?.62:.4))/((n-1)*line+6.8),fit=p=>room/((long-1)*p+5.5);
+ let pitch=s.big?6.5:7.3;while(pitch>6.3&&fit(pitch)<want)pitch-=.1;
+ const k=Math.min(want,fit(pitch));
+ x.lineCap=x.lineJoin='round';
+ // stroke with a flat pen: bars come out heavier than stems, as on the real tape
+ const pen=(p,w,flat,v)=>{x.save();x.scale(flat,1);const q=new Path2D();q.addPath(new Path2D(p),new DOMMatrix().scaleSelf(wide/flat,1));x.strokeStyle=`rgb(${v},${v},${v})`;x.lineWidth=w;x.stroke(q);x.restore()};
+ const each=f=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>{const p=G[ch];if(!p)return;const id=j*31+i+1;
+  x.save();x.translate(mid+(i-(r.length-1)/2)*pitch*k,H/2+((j-(n-1)/2)*line+(rnd(id)-.5)*.3)*k);x.rotate((rnd(id*7)-.5)*.02);x.scale(k,k);x.translate(-2*wide,-3);f(p,rnd(id*3));x.restore()}));
+ const th=2.6/k;
+ // too small to print cleanly on short letters
+ if(k>11){each(p=>pen(p,1.75+th,1,60));each(p=>pen(p,1.75-th,1,0))}
+ each((p,hit)=>pen(p,.74+hit*.24,.68+hit*.2,255));
+ if(s.cut){x.fillStyle='#fff';const at=W-2.9*mm;x.save();x.translate(at,0);x.transform(1,0,-.02,1,0,0);for(const[a,b]of[[.08,.24],[.46,.55],[.72,.93]])x.fillRect(0,H*a,2.6,H*(b-a));x.restore()}
+ const d=x.getImageData(0,0,W,H),a=d.data,pad=.7*mm;
+ for(let i=0,y=0;y<H;y++){const l=pad+y/H*.35*mm,e=W-pad-y/H*.3*mm;for(let z=0;z<W;z++,i+=4){const v=a[i];
+  // ghost line only shows where the plastic stretched most
+  let on=v>127||(v>30&&soft(z/k*.45,y/k*.45)>.5);
+  if(black){if(z<l||z>e||y<pad||y>H-pad)on=true}else on=!on;
+  a[i]=a[i+1]=a[i+2]=on?255:0}}
+ x.putImageData(d,0,0);
+ const me=++turn;c.toBlob(b=>{if(me!=turn)return;blob=b;const old=url;url=URL.createObjectURL(b);$('out').src=url;if(old)URL.revokeObjectURL(old)},'image/png');
+ const miss=[...new Set(norm(s.text).replace(/\s/g,''))].filter(ch=>!G[ch]);
+ $('lmsg').textContent=miss.length?`Can't draw ${miss.join(' ')}`:'';
+ try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const show=()=>{for(const i of['text','w','h'])$(i).value=s[i];for(const t of['black','white'])$(t).ariaPressed=s.tape==t;for(const t of['cut','big'])$(t).ariaPressed=!!s[t];paint()};
+for(const i of['text','w','h'])$(i).addEventListener('input',e=>{s[i]=i=='text'?e.target.value:e.target.value=e.target.value.replace(/\D/g,'');paint()});
+for(const t of['black','white'])$(t).addEventListener('click',()=>{s.tape=t;show()});
+for(const t of['cut','big'])$(t).addEventListener('click',()=>{s[t]=!s[t];show()});
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)s={...s,...d}}catch{}
+show();
+// phones get the share sheet (Save Image); computers get a download
+$('save').hidden=false;$('save').addEventListener('click',async()=>{if(!blob)return;
+ if(inside){try{await inside.save({filename:'label.png',data:blob})}catch{$('lmsg').textContent='Picture not saved'}return}
+ const f=new File([blob],'label.png',{type:'image/png'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});
+}</script></body></html>
